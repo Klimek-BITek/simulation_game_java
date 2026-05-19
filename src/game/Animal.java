@@ -119,17 +119,20 @@ public abstract class Animal extends Organism {
                 world.addMessage("Turtle repels the attack "+this.getSpecies());
                 return ;
             }
+
+            if(victim.isPoisonous())
+            {
+                world.removeOrganism(victim);
+                world.removeOrganism(this);
+                world.addMessage(this.getSpecies() +" has beed killed because of posion " +
+                        "and " + victim.getSpecies()+ "dead too" );
+            }
+
             else {
                 if(this.getStrength() >= victim.getStrength())
                 {
 
-                    if(victim.isPoisonous())
-                    {
-                        world.removeOrganism(victim);
-                        world.removeOrganism(this);
-                        world.addMessage(this.getSpecies() +" has beed killed because of posion " +
-                                "and " + victim.getSpecies()+ "dead too" );
-                    }
+
                     if(victim.addStrength())
                     {
                         int newS = this.strength+3;
@@ -142,7 +145,7 @@ public abstract class Animal extends Organism {
                     {
                         world.removeOrganism(victim);
                         this.setPosition(victim.getX() , victim.getY());
-                        world.addMessage(victim.getSpecies() + "has been slain");
+                        world.addMessage(victim.getSpecies() + " has been slain");
                     }
 
                 }

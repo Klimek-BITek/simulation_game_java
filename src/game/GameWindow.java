@@ -91,7 +91,10 @@ public class GameWindow extends JFrame {
         JButton saveButton = new JButton("Save a Game");
         saveButton.setFocusable(false);
         saveButton.addActionListener(e->{
-            world.saveGame("save.dat");
+            if(!world.isHex())
+                world.saveGame("save.dat");
+            else
+                world.saveGame("saveSquare.dat");
             logs_from_world();
         });
 
@@ -99,10 +102,24 @@ public class GameWindow extends JFrame {
         JButton loadButton = new JButton("Load Game");
         loadButton.setFocusable(false);
         loadButton.addActionListener(e->{
-            World loadWorld = World.loadGame("save.dat");
-            this.world = loadWorld;
-            logs_from_world();
-            drawBoard();
+            World loadWorld;
+            if(!world.isHex())
+            {
+                loadWorld = World.loadGame("save.dat");
+            }
+            else
+            {
+                loadWorld = World.loadGame("saveSquare.dat");
+            }
+            if(loadWorld != null)
+            {
+                this.world = loadWorld;
+                logs_from_world();
+                drawBoard();
+            }
+            else
+                addLog("It is no possible to load");
+
         });
         buttonPanel.add(loadButton);
         buttonPanel.add(saveButton);
@@ -196,6 +213,8 @@ public class GameWindow extends JFrame {
                     if(keyCode == java.awt.event.KeyEvent.VK_R)
                     {
                         human.isActive();
+                        if(human.getCooldown()<5 && human.getCooldown()> 0)
+                           addLog("You cannot use it right now");
                         world.makeTurn();
                         drawBoard();
                         logs_from_world();

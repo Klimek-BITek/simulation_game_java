@@ -74,29 +74,32 @@ public class Human extends Animal {
     }
     //superka
     private int cooldown = 0;
-    private boolean isRClicked = false;
+    private boolean isAbility = false;
 
     public void isActive()
     {
-        if(cooldown==0 && !isRClicked)
+        if(cooldown==0 && !isAbility)
         {
-            isRClicked = true;
-            world.addMessage("Special ability has been use");
-        }
-        else if (!isRClicked && cooldown>0 && cooldown < 5)
-            world.addMessage("You cannot use it yet just wait. Other Organisms wants to live");
+            isAbility = true;
 
+        }
+
+
+    }
+
+    public int getCooldown() {
+        return cooldown;
     }
 
     @Override
     public void action()
     {
-        if(isRClicked)
+        if(isAbility)
         {
             purification();
             world.addMessage("Special ability has been used");
             cooldown = 5;
-            isRClicked = false ;
+            isAbility = false ;
 
         }
         else if(cooldown>0)
